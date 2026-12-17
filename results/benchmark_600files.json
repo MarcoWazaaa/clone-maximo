@@ -1,0 +1,271 @@
+{
+  "generated_at": "2026-12-17T22:00:16.560372+00:00",
+  "cpu_count": 8,
+  "dataset": {
+    "num_files": 600,
+    "num_students": 18000,
+    "debts_per_student": 3,
+    "cancelled_ratio": 0.35,
+    "seed": 42,
+    "total_records": 87221,
+    "total_deleted_records": 18978,
+    "active_debts": 35085,
+    "deleted_debts": 18978,
+    "pending_amount": 1249278.68,
+    "total_bytes": 10816136,
+    "total_mb": 10.3151
+  },
+  "repeats": 3,
+  "results": [
+    {
+      "strategy": "PACK+INDEX (secuencial)",
+      "mode": "pack_index",
+      "processes": 1,
+      "repeats": 3,
+      "avg_time_sec": 25.1773,
+      "min_time_sec": 22.3357,
+      "max_time_sec": 29.95,
+      "avg_active_sec": 25.1755,
+      "io_throughput_mb_s": 0.4097,
+      "records_per_sec": 3464.27,
+      "utilization_pct": 99.99,
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "speedup_vs_pack_index_seq": 1.0
+    },
+    {
+      "strategy": "PACK+INDEX (8 procesos)",
+      "mode": "pack_index",
+      "processes": 8,
+      "repeats": 3,
+      "avg_time_sec": 19.5787,
+      "min_time_sec": 17.8955,
+      "max_time_sec": 20.7821,
+      "avg_active_sec": 90.0945,
+      "io_throughput_mb_s": 0.5269,
+      "records_per_sec": 4454.9,
+      "utilization_pct": 57.52,
+      "speedup": 1.286,
+      "efficiency": 0.1607,
+      "speedup_vs_pack_index_seq": 1.286
+    },
+    {
+      "strategy": "INDEXPACK (secuencial)",
+      "mode": "indexpack",
+      "processes": 1,
+      "repeats": 3,
+      "avg_time_sec": 22.0421,
+      "min_time_sec": 18.9022,
+      "max_time_sec": 28.0295,
+      "avg_active_sec": 22.042,
+      "io_throughput_mb_s": 0.468,
+      "records_per_sec": 3957.03,
+      "utilization_pct": 100.0,
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "speedup_vs_pack_index_seq": 1.1422
+    },
+    {
+      "strategy": "INDEXPACK (2 procesos)",
+      "mode": "indexpack",
+      "processes": 2,
+      "repeats": 3,
+      "avg_time_sec": 24.1841,
+      "min_time_sec": 19.1696,
+      "max_time_sec": 28.658,
+      "avg_active_sec": 40.6245,
+      "io_throughput_mb_s": 0.4265,
+      "records_per_sec": 3606.54,
+      "utilization_pct": 83.99,
+      "speedup": 0.9114,
+      "efficiency": 0.4557,
+      "speedup_vs_pack_index_seq": 1.0411
+    },
+    {
+      "strategy": "INDEXPACK (4 procesos)",
+      "mode": "indexpack",
+      "processes": 4,
+      "repeats": 3,
+      "avg_time_sec": 10.0372,
+      "min_time_sec": 8.6548,
+      "max_time_sec": 10.7329,
+      "avg_active_sec": 28.0915,
+      "io_throughput_mb_s": 1.0277,
+      "records_per_sec": 8689.74,
+      "utilization_pct": 69.97,
+      "speedup": 2.196,
+      "efficiency": 0.549,
+      "speedup_vs_pack_index_seq": 2.5084
+    },
+    {
+      "strategy": "INDEXPACK (8 procesos)",
+      "mode": "indexpack",
+      "processes": 8,
+      "repeats": 3,
+      "avg_time_sec": 24.7601,
+      "min_time_sec": 16.6943,
+      "max_time_sec": 38.5046,
+      "avg_active_sec": 132.8497,
+      "io_throughput_mb_s": 0.4166,
+      "records_per_sec": 3522.64,
+      "utilization_pct": 67.07,
+      "speedup": 0.8902,
+      "efficiency": 0.1113,
+      "speedup_vs_pack_index_seq": 1.0168
+    }
+  ],
+  "raw_trials": [
+    {
+      "strategy": "PACK+INDEX (secuencial)",
+      "mode": "pack_index",
+      "processes": 1,
+      "repeat": 1,
+      "wall_sec": 29.95,
+      "active_sec": 29.9487
+    },
+    {
+      "strategy": "PACK+INDEX (secuencial)",
+      "mode": "pack_index",
+      "processes": 1,
+      "repeat": 2,
+      "wall_sec": 23.2461,
+      "active_sec": 23.244
+    },
+    {
+      "strategy": "PACK+INDEX (secuencial)",
+      "mode": "pack_index",
+      "processes": 1,
+      "repeat": 3,
+      "wall_sec": 22.3357,
+      "active_sec": 22.3339
+    },
+    {
+      "strategy": "PACK+INDEX (8 procesos)",
+      "mode": "pack_index",
+      "processes": 8,
+      "repeat": 1,
+      "wall_sec": 20.7821,
+      "active_sec": 93.8707
+    },
+    {
+      "strategy": "PACK+INDEX (8 procesos)",
+      "mode": "pack_index",
+      "processes": 8,
+      "repeat": 2,
+      "wall_sec": 17.8955,
+      "active_sec": 84.4014
+    },
+    {
+      "strategy": "PACK+INDEX (8 procesos)",
+      "mode": "pack_index",
+      "processes": 8,
+      "repeat": 3,
+      "wall_sec": 20.0584,
+      "active_sec": 92.0115
+    },
+    {
+      "strategy": "INDEXPACK (secuencial)",
+      "mode": "indexpack",
+      "processes": 1,
+      "repeat": 1,
+      "wall_sec": 19.1945,
+      "active_sec": 19.1944
+    },
+    {
+      "strategy": "INDEXPACK (secuencial)",
+      "mode": "indexpack",
+      "processes": 1,
+      "repeat": 2,
+      "wall_sec": 18.9022,
+      "active_sec": 18.9022
+    },
+    {
+      "strategy": "INDEXPACK (secuencial)",
+      "mode": "indexpack",
+      "processes": 1,
+      "repeat": 3,
+      "wall_sec": 28.0295,
+      "active_sec": 28.0295
+    },
+    {
+      "strategy": "INDEXPACK (2 procesos)",
+      "mode": "indexpack",
+      "processes": 2,
+      "repeat": 1,
+      "wall_sec": 19.1696,
+      "active_sec": 29.8948
+    },
+    {
+      "strategy": "INDEXPACK (2 procesos)",
+      "mode": "indexpack",
+      "processes": 2,
+      "repeat": 2,
+      "wall_sec": 28.658,
+      "active_sec": 49.6198
+    },
+    {
+      "strategy": "INDEXPACK (2 procesos)",
+      "mode": "indexpack",
+      "processes": 2,
+      "repeat": 3,
+      "wall_sec": 24.7248,
+      "active_sec": 42.3588
+    },
+    {
+      "strategy": "INDEXPACK (4 procesos)",
+      "mode": "indexpack",
+      "processes": 4,
+      "repeat": 1,
+      "wall_sec": 8.6548,
+      "active_sec": 24.0759
+    },
+    {
+      "strategy": "INDEXPACK (4 procesos)",
+      "mode": "indexpack",
+      "processes": 4,
+      "repeat": 2,
+      "wall_sec": 10.7241,
+      "active_sec": 31.1283
+    },
+    {
+      "strategy": "INDEXPACK (4 procesos)",
+      "mode": "indexpack",
+      "processes": 4,
+      "repeat": 3,
+      "wall_sec": 10.7329,
+      "active_sec": 29.0702
+    },
+    {
+      "strategy": "INDEXPACK (8 procesos)",
+      "mode": "indexpack",
+      "processes": 8,
+      "repeat": 1,
+      "wall_sec": 19.0815,
+      "active_sec": 94.7156
+    },
+    {
+      "strategy": "INDEXPACK (8 procesos)",
+      "mode": "indexpack",
+      "processes": 8,
+      "repeat": 2,
+      "wall_sec": 38.5046,
+      "active_sec": 209.891
+    },
+    {
+      "strategy": "INDEXPACK (8 procesos)",
+      "mode": "indexpack",
+      "processes": 8,
+      "repeat": 3,
+      "wall_sec": 16.6943,
+      "active_sec": 93.9423
+    }
+  ],
+  "search_comparison": {
+    "query_codigo": "2020000500",
+    "index_hits": 0,
+    "sequential_hits": 0,
+    "avg_index_search_ms": 32.2706,
+    "avg_sequential_scan_ms": 1489.1001,
+    "search_speedup": 46.14
+  }
+}

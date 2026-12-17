@@ -1,0 +1,22 @@
+# Entornos virtuales y Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+
+# Datos generados en runtime (3000+ archivos binarios, índices, meta.db)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.tmp
+*.tmp.*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+strategy,mode,processes,repeats,avg_time_sec,min_time_sec,max_time_sec,avg_active_sec,speedup,efficiency,speedup_vs_pack_index_seq,io_throughput_mb_s,records_per_sec,utilization_pct
+PACK+INDEX (secuencial),pack_index,1,3,25.1773,22.3357,29.95,25.1755,1.0,1.0,1.0,0.4097,3464.27,99.99
+PACK+INDEX (8 procesos),pack_index,8,3,19.5787,17.8955,20.7821,90.0945,1.286,0.1607,1.286,0.5269,4454.9,57.52
+INDEXPACK (secuencial),indexpack,1,3,22.0421,18.9022,28.0295,22.042,1.0,1.0,1.1422,0.468,3957.03,100.0
+INDEXPACK (2 procesos),indexpack,2,3,24.1841,19.1696,28.658,40.6245,0.9114,0.4557,1.0411,0.4265,3606.54,83.99
+INDEXPACK (4 procesos),indexpack,4,3,10.0372,8.6548,10.7329,28.0915,2.196,0.549,2.5084,1.0277,8689.74,69.97
+INDEXPACK (8 procesos),indexpack,8,3,24.7601,16.6943,38.5046,132.8497,0.8902,0.1113,1.0168,0.4166,3522.64,67.07
