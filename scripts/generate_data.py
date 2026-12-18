@@ -60,20 +60,19 @@ APELLIDOS = (
 )
 
 CONCEPTOS_BASE = (
-    ("Carnet universitario", 18.0, 26.0),
-    ("Multa electoral consejo universitario", 45.0, 80.0),
-    ("Biblioteca - mora devolucion", 10.0, 35.0),
-    ("Constancia de estudios", 15.0, 30.0),
-    ("Certificado de notas", 25.0, 50.0),
-    ("Derecho de laboratorio", 30.0, 65.0),
+    ("Carnet universitario", 18.0, 25.0),
+    ("Multa electoral", 45.0, 75.0),
+    ("Mora biblioteca", 10.0, 25.0),
+    ("Constancia de estudios", 15.0, 25.0),
+    ("Certificado de notas", 25.0, 45.0),
+    ("Laboratorio", 30.0, 50.0),
 )
 
 OBSERVACIONES_OPCIONALES = (
     "",
     "",
-    "Registro generado en ventanilla academica.",
-    "Validado por unidad de economia de la facultad con verificacion de tasa vigente.",
-    "Pendiente de regularizacion antes de matricula regular del ciclo academico.",
+    "Generada en ventanilla.",
+    "Pendiente de regularizacion.",
 )
 
 

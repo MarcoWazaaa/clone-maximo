@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LSDFMS HPC — Deudas Universitarias</title>
+  <title>Gestión de Deudas Universitarias — LSDFMS</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -38,19 +38,51 @@
     }
     header h1 { margin: 0; font-size: 1.25rem; }
     header p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
-    .container { max-width: 1320px; margin: 0 auto; padding: 20px 24px; display: grid; gap: 20px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #082f49; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: grid; gap: 18px; }
     .banner-warn {
       display: none;
       background: rgba(245, 158, 11, 0.15);
       border: 1px solid var(--warn);
       color: #fde68a;
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
+    .guide-bar {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .guide-steps { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.86rem; }
+    .guide-steps span strong { color: var(--primary); }
     .grid-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
     }
     .stat-card {
@@ -59,7 +91,7 @@
       border-radius: 10px;
       padding: 14px;
     }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .stat-value { font-size: 1.35rem; font-weight: 700; margin-top: 4px; color: var(--primary); }
     .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .card {
@@ -77,7 +109,7 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    .two-col { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
     @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
     .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
     label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--muted); }
@@ -86,7 +118,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 0.88rem;
       min-width: 120px;
     }
@@ -99,29 +131,29 @@
       font-weight: 600;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: opacity 0.15s;
     }
     button:hover { opacity: 0.9; }
     button.btn-accent { background: var(--accent); color: #052e16; }
     button.btn-warn { background: var(--warn); color: #451a03; }
     button.btn-danger { background: var(--danger); color: #fff; padding: 5px 10px; font-size: 0.78rem; }
     button.btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    button.chip {
+      background: var(--bg); color: var(--primary); border: 1px solid var(--border);
+      padding: 4px 10px; font-size: 0.78rem; border-radius: 999px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; }
     .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600;
     }
     .b-ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
     .b-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
     .b-err { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     .b-info { background: rgba(56, 189, 248, 0.2); color: #bae6fd; }
-    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-top: 12px; }
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 12px; }
     .chart-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
     .chart-title { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
     .toast {
@@ -135,9 +167,10 @@
       background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
       padding: 10px 14px; margin-bottom: 12px; display: none; font-size: 0.86rem;
     }
+    .hidden { display: none !important; }
     dialog {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 20px; max-width: 440px; width: 92%;
+      border-radius: 10px; padding: 20px; max-width: 420px; width: 92%;
     }
     dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
   </style>
@@ -145,239 +178,280 @@
 <body>
   <header>
     <div>
-      <h1>LSDFMS HPC — Gestión y Compactación de Deudas Universitarias</h1>
-      <p>Acceso directo en registros variables · INDEX() / PACK() / INDEXPACK() paralelos · Marco Sharma (2019)</p>
+      <h1>Deudas Universitarias — Facultad</h1>
+      <p>Sistema de registro, pago y archivado histórico rápido (LSDFMS)</p>
     </div>
     <div class="btn-group">
-      <button class="btn-ghost" onclick="refreshAll()">Actualizar panel</button>
-      <a href="/docs" target="_blank"><button class="btn-ghost">API Docs</button></a>
+      <div class="tabs">
+        <button id="tabDeudasBtn" class="tab-btn active" onclick="switchTab('deudas')">Gestión de Deudas</button>
+        <button id="tabHpcBtn" class="tab-btn" onclick="switchTab('hpc')">Panel Técnico / Benchmark</button>
+      </div>
+      <button class="btn-ghost" onclick="refreshAll()">Actualizar</button>
     </div>
   </header>
 
   <main class="container">
     <div id="ephemeralBanner" class="banner-warn">
-      <strong>Advertencia de almacenamiento efímero:</strong>
-      <code>DATA_DIR</code> apunta a <span id="dataDirLabel"></span> (directorio temporal). Los datos y el histórico se perderán al reiniciar el servicio. Para persistencia en Render usa un Persistent Disk montado en <code>/var/data</code> (plan de pago).
+      <strong>Modo de prueba gratuito:</strong> los datos se guardan en <span id="dataDirLabel"></span> (almacenamiento temporal) y se reinician cuando Render suspende la instancia.
     </div>
 
-    <section class="grid-stats">
-      <div class="stat-card">
-        <div class="stat-label">Particiones (Archivos)</div>
-        <div class="stat-value" id="stFiles">0</div>
-        <div class="stat-sub" id="stIndexed">0 indexados</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Tamaño Repositorio</div>
-        <div class="stat-value" id="stSize">0 MB</div>
-        <div class="stat-sub" id="stRecords">0 registros</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Deudas Vigentes</div>
-        <div class="stat-value" id="stActiveDebts">0</div>
-        <div class="stat-sub" id="stPendingAmount">S/ 0.00 pendiente</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Canceladas (por compactar)</div>
-        <div class="stat-value" id="stDeletedDebts" style="color:var(--warn)">0</div>
-        <div class="stat-sub" id="stDeletedRecs">0 registros borrados</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Histórico Archivado</div>
-        <div class="stat-value" id="stHistCount" style="color:var(--accent)">0</div>
-        <div class="stat-sub" id="stHistSize">0 MB append-only</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Índice / CPU</div>
-        <div class="stat-value" id="stGen">Gen 0</div>
-        <div class="stat-sub" id="stCpus">CPUs: -</div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Operaciones del Repositorio y Cola Paralela</h2>
-      <div class="form-row">
-        <label>Archivos (F1..FN)<input id="genFiles" type="number" value="3000" min="1" max="20000" /></label>
-        <label>Alumnos sintéticos<input id="genStudents" type="number" value="12000" min="10" max="500000" /></label>
-        <label>Proporción canceladas<input id="genRatio" type="number" value="0.35" step="0.05" min="0" max="1" /></label>
-        <label>Semilla<input id="genSeed" type="number" value="42" /></label>
-        <button class="btn-ghost" onclick="enqueueGenerate()">1. Generar Dataset Sintético</button>
+    <!-- Barra rápida de uso en 3 pasos -->
+    <section class="guide-bar">
+      <div class="guide-steps">
+        <span><strong>1.</strong> Carga datos de prueba</span>
+        <span><strong>2.</strong> Busca un alumno y cancela sus deudas</span>
+        <span><strong>3.</strong> Archiva las canceladas con <code>INDEXPACK()</code></span>
       </div>
       <div class="btn-group">
-        <button class="btn-accent" onclick="enqueueOp('indexpack')">Ejecutar INDEXPACK() (Principal 1-Pasada)</button>
-        <button onclick="enqueueOp('index')">Ejecutar INDEX()</button>
-        <button class="btn-warn" onclick="enqueueOp('pack')">Ejecutar PACK()</button>
-        <button class="btn-ghost" onclick="enqueueBenchmark()">Ejecutar Benchmark (3 repeticiones)</button>
+        <select id="presetScale" title="Tamaño de prueba">
+          <option value="fast">Prueba rápida (300 archivos · 3,000 alumnos)</option>
+          <option value="full">Escala completa (3,000 archivos · 12,000 alumnos)</option>
+        </select>
+        <button onclick="quickGenerate()">1. Cargar Datos de Prueba</button>
+        <button class="btn-accent" onclick="enqueueOp('indexpack')">3. Compactar y Archivar (INDEXPACK)</button>
       </div>
     </section>
 
-    <div class="two-col">
+    <!-- Tarjetas simples de estado -->
+    <section class="grid-stats">
+      <div class="stat-card">
+        <div class="stat-label">Deudas Pendientes</div>
+        <div class="stat-value" id="stActiveDebts">0</div>
+        <div class="stat-sub" id="stPendingAmount">S/ 0.00 por cobrar</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Canceladas por Archivar</div>
+        <div class="stat-value" id="stDeletedDebts" style="color:var(--warn)">0</div>
+        <div class="stat-sub">Se limpian al ejecutar INDEXPACK</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Archivadas en Histórico</div>
+        <div class="stat-value" id="stHistCount" style="color:var(--accent)">0</div>
+        <div class="stat-sub" id="stHistSize">0 MB guardados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Archivos del Sistema</div>
+        <div class="stat-value" id="stFiles">0</div>
+        <div class="stat-sub" id="stSize">0 MB activos</div>
+      </div>
+    </section>
+
+    <!-- VISTA PRINCIPAL: GESTIÓN DE DEUDAS -->
+    <div id="viewDeudas" class="container" style="padding:0">
+      <div class="two-col">
+        <section class="card">
+          <h2>
+            <span>Buscar Deudas de Alumno</span>
+            <span class="muted" id="searchLatency"></span>
+          </h2>
+
+          <div class="btn-group" style="margin-bottom:10px">
+            <span class="muted">Ejemplos rápidos:</span>
+            <button class="chip" onclick="quickSearchCodigo('2020000001')">Alumno 2020000001</button>
+            <button class="chip" onclick="quickSearchEstado('pendiente')">Solo pendientes</button>
+            <button class="chip" onclick="quickSearchEstado('cancelada')">Ya canceladas</button>
+          </div>
+
+          <div class="form-row">
+            <label>Código de alumno<input id="qCodigo" placeholder="Ej. 2020000001" /></label>
+            <label>o DNI<input id="qDni" placeholder="Ej. 90000000" /></label>
+            <label>Concepto
+              <select id="qConcepto">
+                <option value="">Todos</option>
+                <option>Carnet universitario</option>
+                <option>Multa electoral</option>
+                <option>Mora biblioteca</option>
+                <option>Constancia de estudios</option>
+                <option>Certificado de notas</option>
+                <option>Laboratorio</option>
+              </select>
+            </label>
+            <label>Estado
+              <select id="qEstado">
+                <option value="">Todos</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="cancelada">Cancelada</option>
+              </select>
+            </label>
+            <label style="flex-direction:row;align-items:center;gap:6px;padding-bottom:8px">
+              <input id="qHist" type="checkbox" checked style="min-width:auto" /> Incluir histórico
+            </label>
+            <button onclick="searchDebts()">Buscar</button>
+          </div>
+
+          <div id="studentBox" class="student-box"></div>
+
+          <div class="scroll-x">
+            <table>
+              <thead>
+                <tr>
+                  <th>Deuda</th>
+                  <th>Alumno</th>
+                  <th>Concepto</th>
+                  <th>Monto</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                  <th>Archivo</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="debtsBody">
+                <tr><td colspan="8" class="muted">Pulsa "Cargar Datos de Prueba" arriba o busca un código de alumno.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Registrar Nueva Deuda Simple</h2>
+          <div class="form-row">
+            <label style="width:100%">Código del alumno
+              <input id="newCodigo" value="2020000001" placeholder="Ej. 2020000001" />
+            </label>
+            <label style="width:100%">Concepto
+              <select id="newConcepto" onchange="syncDefaultAmount()">
+                <option value="Carnet universitario" data-amount="20.00">Carnet universitario (S/ 20.00)</option>
+                <option value="Multa electoral" data-amount="50.00">Multa electoral (S/ 50.00)</option>
+                <option value="Mora biblioteca" data-amount="15.00">Mora biblioteca (S/ 15.00)</option>
+                <option value="Constancia de estudios" data-amount="20.00">Constancia de estudios (S/ 20.00)</option>
+                <option value="Certificado de notas" data-amount="30.00">Certificado de notas (S/ 30.00)</option>
+                <option value="Laboratorio" data-amount="35.00">Laboratorio (S/ 35.00)</option>
+              </select>
+            </label>
+            <label>Monto (S/)<input id="newMonto" type="number" step="0.50" value="20.00" /></label>
+            <label>Emisión<input id="newFIni" type="date" /></label>
+            <label>Vencimiento<input id="newFFin" type="date" /></label>
+            <label style="width:100%">Nota breve (opcional)<input id="newObs" placeholder="Ej. Trámite ciclo 2026-1" /></label>
+            <button style="width:100%" onclick="createDebt()">Agregar Deuda al Alumno</button>
+          </div>
+
+          <h2 style="margin-top:18px">Estado de Procesos</h2>
+          <div class="scroll-x">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tarea</th>
+                  <th>Estado</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody id="jobsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
       <section class="card">
-        <h2>
-          <span>Consulta de Alumno y Deudas (O(log n))</span>
-          <span class="muted" id="searchLatency"></span>
-        </h2>
-        <div class="form-row">
-          <label>Código alumno<input id="qCodigo" placeholder="Ej. 2020000001" /></label>
-          <label>DNI sintético<input id="qDni" placeholder="Ej. 90000000" /></label>
-          <label>Concepto
-            <select id="qConcepto">
-              <option value="">-- Todos --</option>
-              <option>Carnet universitario</option>
-              <option>Multa electoral consejo universitario</option>
-              <option>Biblioteca - mora devolucion</option>
-              <option>Constancia de estudios</option>
-              <option>Certificado de notas</option>
-              <option>Derecho de laboratorio</option>
-            </select>
-          </label>
-          <label>Estado
-            <select id="qEstado">
-              <option value="">-- Todos --</option>
-              <option value="pendiente">pendiente</option>
-              <option value="cancelada">cancelada</option>
-            </select>
-          </label>
-          <label>Desde<input id="qFIni" type="date" /></label>
-          <label>Hasta<input id="qFFin" type="date" /></label>
-          <label style="flex-direction:row;align-items:center;gap:6px;padding-bottom:6px">
-            <input id="qHist" type="checkbox" checked style="min-width:auto" /> Incluir histórico
-          </label>
-          <button onclick="searchDebts()">Buscar</button>
-        </div>
-
-        <div id="studentBox" class="student-box"></div>
-
+        <h2>Resumen Antes y Después de Limpiar / Archivar (INDEXPACK)</h2>
         <div class="scroll-x">
           <table>
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Alumno</th>
-                <th>Concepto</th>
-                <th>Monto</th>
-                <th>Emisión</th>
-                <th>Estado</th>
-                <th>Origen</th>
-                <th>Acción</th>
+                <th>Operación</th>
+                <th>Deudas Antes → Después</th>
+                <th>Por Cobrar Antes → Después</th>
+                <th>Espacio Recuperado</th>
+                <th>Archivadas al Histórico</th>
+                <th>Tiempo</th>
               </tr>
             </thead>
-            <tbody id="debtsBody">
-              <tr><td colspan="8" class="muted">Realice una búsqueda o genere el dataset inicial.</td></tr>
+            <tbody id="reportsBody">
+              <tr><td colspan="6" class="muted">Aún no se ha ejecutado INDEXPACK().</td></tr>
             </tbody>
           </table>
         </div>
       </section>
+    </div>
+
+    <!-- VISTA TÉCNICA: HPC Y BENCHMARK -->
+    <div id="viewHpc" class="container hidden" style="padding:0">
+      <section class="card">
+        <h2>Controles Avanzados LSDFMS</h2>
+        <div class="form-row">
+          <label>Archivos (F1..FN)<input id="genFiles" type="number" value="3000" min="1" max="20000" /></label>
+          <label>Alumnos sintéticos<input id="genStudents" type="number" value="12000" min="10" max="500000" /></label>
+          <label>Proporción canceladas<input id="genRatio" type="number" value="0.35" step="0.05" min="0" max="1" /></label>
+          <label>Semilla<input id="genSeed" type="number" value="42" /></label>
+          <button class="btn-ghost" onclick="enqueueGenerate()">Generar Personalizado</button>
+        </div>
+        <div class="form-row">
+          <label>Desde<input id="qFIni" type="date" /></label>
+          <label>Hasta<input id="qFFin" type="date" /></label>
+          <button class="btn-ghost" onclick="switchTab('deudas'); searchDebts();">Buscar por rango de fechas</button>
+        </div>
+        <div class="btn-group">
+          <button onclick="enqueueOp('index')">Solo INDEX()</button>
+          <button class="btn-warn" onclick="enqueueOp('pack')">Solo PACK()</button>
+          <button class="btn-accent" onclick="enqueueOp('indexpack')">INDEXPACK() (1 pasada)</button>
+          <button class="btn-ghost" onclick="enqueueBenchmark()">Ejecutar Benchmark (3 repeticiones)</button>
+        </div>
+      </section>
 
       <section class="card">
-        <h2>Registrar Nueva Deuda</h2>
-        <div class="form-row">
-          <label>Código alumno<input id="newCodigo" placeholder="Ej. 2020000001" /></label>
-          <label>Concepto<input id="newConcepto" value="Carnet universitario" /></label>
-          <label>Monto (S/)<input id="newMonto" type="number" step="0.01" value="20.00" /></label>
-          <label>Emisión<input id="newFIni" type="date" value="2026-03-01" /></label>
-          <label>Vencimiento<input id="newFFin" type="date" value="2026-04-01" /></label>
-          <label style="flex:1">Observación<input id="newObs" placeholder="Opcional" /></label>
-          <button onclick="createDebt()">Registrar Deuda</button>
-        </div>
-
-        <h2 style="margin-top:18px">Cola de Trabajos (SQLite)</h2>
-        <div class="scroll-x">
+        <h2>
+          <span>Benchmark HPC — Himanshu Sharma (2019)</span>
+          <span class="btn-group">
+            <a href="/api/benchmark/export/csv"><button class="btn-ghost">Exportar CSV</button></a>
+            <a href="/api/benchmark/export/json"><button class="btn-ghost">Exportar JSON</button></a>
+          </span>
+        </h2>
+        <div id="benchMeta" class="muted">Aún no se ha ejecutado el benchmark.</div>
+        <div class="scroll-x" style="margin-top:10px">
           <table>
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Operación</th>
-                <th>Estado</th>
-                <th>Resumen / Duración</th>
+                <th>Estrategia</th>
+                <th>Proc.</th>
+                <th>Tiempo Prom (s)</th>
+                <th>Speedup</th>
+                <th>Eficiencia</th>
+                <th>Throughput (MB/s)</th>
+                <th>Reg/s</th>
+                <th>Utilización (%)</th>
               </tr>
             </thead>
-            <tbody id="jobsBody"></tbody>
+            <tbody id="benchBody"></tbody>
           </table>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <div class="chart-title">Tiempo de Ejecución por Estrategia (menor es mejor)</div>
+            <svg id="chartTime" viewBox="0 0 460 220" width="100%"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Speedup de INDEXPACK() Paralelo (1..N procesos)</div>
+            <svg id="chartSpeedup" viewBox="0 0 460 220" width="100%"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">I/O Throughput (MB/s)</div>
+            <svg id="chartThroughput" viewBox="0 0 460 220" width="100%"></svg>
+          </div>
         </div>
       </section>
     </div>
-
-    <section class="card">
-      <h2>Reporte Antes y Después de INDEXPACK() / PACK()</h2>
-      <div class="scroll-x">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Operación</th>
-              <th>Deudas Antes → Después</th>
-              <th>Monto Pendiente Antes → Después</th>
-              <th>Espacio Recuperado (MB)</th>
-              <th>Deudas Archivadas</th>
-              <th>Duración (s)</th>
-            </tr>
-          </thead>
-          <tbody id="reportsBody">
-            <tr><td colspan="7" class="muted">Sin operaciones ejecutadas aún.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>
-        <span>Benchmark HPC — Metodología Himanshu Sharma (2019)</span>
-        <span class="btn-group">
-          <a href="/api/benchmark/export/csv"><button class="btn-ghost">Exportar CSV</button></a>
-          <a href="/api/benchmark/export/json"><button class="btn-ghost">Exportar JSON</button></a>
-        </span>
-      </h2>
-      <div id="benchMeta" class="muted">Aún no se ha ejecutado el benchmark.</div>
-      <div class="scroll-x" style="margin-top:10px">
-        <table>
-          <thead>
-            <tr>
-              <th>Estrategia</th>
-              <th>Proc.</th>
-              <th>Tiempo Prom (s)</th>
-              <th>Speedup</th>
-              <th>Eficiencia</th>
-              <th>Throughput (MB/s)</th>
-              <th>Reg/s</th>
-              <th>Utilización (%)</th>
-            </tr>
-          </thead>
-          <tbody id="benchBody"></tbody>
-        </table>
-      </div>
-      <div class="charts-grid">
-        <div class="chart-box">
-          <div class="chart-title">Tiempo de Ejecución por Estrategia (menor es mejor)</div>
-          <svg id="chartTime" viewBox="0 0 460 220" width="100%"></svg>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">Speedup de INDEXPACK() Paralelo (1..N procesos)</div>
-          <svg id="chartSpeedup" viewBox="0 0 460 220" width="100%"></svg>
-        </div>
-        <div class="chart-box">
-          <div class="chart-title">I/O Throughput (MB/s) y Utilización (%)</div>
-          <svg id="chartThroughput" viewBox="0 0 460 220" width="100%"></svg>
-        </div>
-      </div>
-    </section>
   </main>
 
   <dialog id="cancelDialog">
     <h3 style="margin-top:0">Cancelar Deuda <span id="dlgDebtId"></span></h3>
     <div class="form-row">
-      <label style="width:100%">Modo de cancelación
+      <label style="width:100%">Motivo
         <select id="dlgModo">
-          <option value="pago">Pago completo (registra PAGO)</option>
-          <option value="exoneracion">Exoneración (registra Resolución)</option>
+          <option value="pago">Pago completo</option>
+          <option value="exoneracion">Exoneración</option>
         </select>
       </label>
-      <label style="width:100%">Comprobante (si es pago)<input id="dlgComp" placeholder="Ej. BOL-2026-000123 (auto si vacío)" /></label>
-      <label style="width:100%">Resolución (si es exoneración)<input id="dlgRes" placeholder="Ej. RES-DEC-2026-0102" /></label>
-      <label style="width:100%">Observación<input id="dlgObs" placeholder="Opcional" /></label>
+      <label style="width:100%">N° Boleta / Comprobante (opcional, se autogenera)
+        <input id="dlgComp" placeholder="Dejar vacío para autogenerar" />
+      </label>
+      <label style="width:100%">Resolución (si es exoneración)
+        <input id="dlgRes" placeholder="Ej. RES-DEC-2026-0102" />
+      </label>
+      <label style="width:100%">Nota (opcional)<input id="dlgObs" placeholder="Opcional" /></label>
     </div>
     <div class="btn-group" style="justify-content:flex-end">
       <button class="btn-ghost" onclick="document.getElementById('cancelDialog').close()">Cerrar</button>
-      <button class="btn-danger" onclick="confirmCancelDebt()">Confirmar Cancelación</button>
+      <button class="btn-danger" onclick="confirmCancelDebt()">Confirmar Pago / Cancelación</button>
     </div>
   </dialog>
 
@@ -385,6 +459,31 @@
 
   <script>
     let pendingCancelId = null;
+    let initialLoaded = false;
+
+    function initDates() {
+      const today = new Date();
+      const nextMonth = new Date(today);
+      nextMonth.setDate(today.getDate() + 30);
+      document.getElementById('newFIni').value = today.toISOString().slice(0, 10);
+      document.getElementById('newFFin').value = nextMonth.toISOString().slice(0, 10);
+    }
+
+    function syncDefaultAmount() {
+      const sel = document.getElementById('newConcepto');
+      const opt = sel.options[sel.selectedIndex];
+      if (opt && opt.dataset.amount) {
+        document.getElementById('newMonto').value = opt.dataset.amount;
+      }
+    }
+
+    function switchTab(tab) {
+      const isDeudas = tab === 'deudas';
+      document.getElementById('viewDeudas').classList.toggle('hidden', !isDeudas);
+      document.getElementById('viewHpc').classList.toggle('hidden', isDeudas);
+      document.getElementById('tabDeudasBtn').classList.toggle('active', isDeudas);
+      document.getElementById('tabHpcBtn').classList.toggle('active', !isDeudas);
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -404,27 +503,22 @@
     }
 
     function jobBadge(status) {
-      if (status === 'terminado') return '<span class="badge b-ok">terminado</span>';
-      if (status === 'en proceso') return '<span class="badge b-info">en proceso</span>';
+      if (status === 'terminado') return '<span class="badge b-ok">listo</span>';
+      if (status === 'en proceso') return '<span class="badge b-info">ejecutando...</span>';
       if (status === 'error') return '<span class="badge b-err">error</span>';
-      return '<span class="badge b-warn">pendiente</span>';
+      return '<span class="badge b-warn">en cola</span>';
     }
 
     async function refreshStatus() {
       const st = await api('/api/status');
       const s = st.summary;
-      document.getElementById('stFiles').textContent = s.num_files;
-      document.getElementById('stIndexed').textContent = `${s.indexed_files} indexados`;
-      document.getElementById('stSize').textContent = `${s.total_mb} MB`;
-      document.getElementById('stRecords').textContent = `${s.total_records.toLocaleString()} registros`;
+      document.getElementById('stFiles').textContent = s.num_files.toLocaleString();
+      document.getElementById('stSize').textContent = `${s.total_mb} MB activos`;
       document.getElementById('stActiveDebts').textContent = s.active_debts.toLocaleString();
-      document.getElementById('stPendingAmount').textContent = `S/ ${s.pending_amount.toLocaleString('es-PE', {minimumFractionDigits:2})} pendiente`;
+      document.getElementById('stPendingAmount').textContent = `S/ ${s.pending_amount.toLocaleString('es-PE', {minimumFractionDigits:2})} por cobrar`;
       document.getElementById('stDeletedDebts').textContent = s.deleted_debts.toLocaleString();
-      document.getElementById('stDeletedRecs').textContent = `${s.total_deleted_records.toLocaleString()} reg. borrados`;
       document.getElementById('stHistCount').textContent = s.historico_archived_debts.toLocaleString();
-      document.getElementById('stHistSize').textContent = `${s.historico_mb} MB append-only`;
-      document.getElementById('stGen').textContent = `Gen ${st.manifest.generation || 0}`;
-      document.getElementById('stCpus').textContent = `CPUs: ${st.cpu_count}`;
+      document.getElementById('stHistSize').textContent = `${s.historico_mb} MB guardados`;
 
       if (st.ephemeral_storage) {
         document.getElementById('ephemeralBanner').style.display = 'block';
@@ -432,18 +526,17 @@
       }
 
       const jb = document.getElementById('jobsBody');
-      jb.innerHTML = st.recent_jobs.map(j => {
+      jb.innerHTML = st.recent_jobs.slice(0, 8).map(j => {
         let info = '';
         if (j.result && j.result.duration_sec !== undefined) info = `${j.result.duration_sec}s`;
         if (j.result && j.result.recovered_mb !== undefined) info += ` · ${j.result.recovered_mb} MB`;
-        if (j.error) info = j.error.split('\n')[0].slice(0, 60);
+        if (j.error) info = j.error.split('\n')[0].slice(0, 48);
         return `<tr><td>#${j.id}</td><td>${j.job_type}</td><td>${jobBadge(j.status)}</td><td class="muted">${info}</td></tr>`;
-      }).join('') || '<tr><td colspan="4" class="muted">Sin trabajos aún.</td></tr>';
+      }).join('') || '<tr><td colspan="4" class="muted">Sin procesos aún.</td></tr>';
 
       const rb = document.getElementById('reportsBody');
       rb.innerHTML = st.reports.map(r => `
         <tr>
-          <td>#${r.id}</td>
           <td><strong>${r.operation}</strong></td>
           <td>${r.before.total_debts} → ${r.after.total_debts}</td>
           <td>S/ ${r.before.pending_amount.toFixed(2)} → S/ ${r.after.pending_amount.toFixed(2)}</td>
@@ -451,7 +544,28 @@
           <td>${r.archived_debts}</td>
           <td>${r.duration_sec}s</td>
         </tr>
-      `).join('') || '<tr><td colspan="7" class="muted">Sin operaciones ejecutadas aún.</td></tr>';
+      `).join('') || '<tr><td colspan="6" class="muted">Aún no se ha ejecutado INDEXPACK().</td></tr>';
+
+      // Si ya hay datos indexados al abrir por primera vez, mostrar un alumno de ejemplo automáticamente
+      if (!initialLoaded && st.manifest && st.manifest.generation > 0) {
+        initialLoaded = true;
+        if (!document.getElementById('qCodigo').value && !document.getElementById('qEstado').value) {
+          quickSearchCodigo('2020000001');
+        }
+      }
+    }
+
+    async function quickGenerate() {
+      const preset = document.getElementById('presetScale').value;
+      const body = preset === 'fast'
+        ? { num_files: 300, num_students: 3000, debts_per_student: 2, cancelled_ratio: 0.30, seed: 42, build_index: true }
+        : { num_files: 3000, num_students: 12000, debts_per_student: 3, cancelled_ratio: 0.35, seed: 42, build_index: true };
+      try {
+        const res = await api('/api/generate', { method: 'POST', body: JSON.stringify(body) });
+        initialLoaded = false;
+        showToast(`Generando datos (${body.num_files} archivos)...`);
+        refreshStatus();
+      } catch (e) { showToast(e.message); }
     }
 
     async function enqueueGenerate() {
@@ -464,6 +578,7 @@
           build_index: true,
         };
         const res = await api('/api/generate', { method: 'POST', body: JSON.stringify(body) });
+        initialLoaded = false;
         showToast(`Generación encolada (Job #${res.job_id})`);
         refreshStatus();
       } catch (e) { showToast(e.message); }
@@ -472,7 +587,7 @@
     async function enqueueOp(op) {
       try {
         const res = await api(`/api/ops/${op}`, { method: 'POST', body: '{}' });
-        showToast(`${op.toUpperCase()} encolado (Job #${res.job_id})`);
+        showToast(`${op.toUpperCase()} iniciado (Proceso #${res.job_id})`);
         refreshStatus();
       } catch (e) { showToast(e.message); }
     }
@@ -480,9 +595,24 @@
     async function enqueueBenchmark() {
       try {
         const res = await api('/api/benchmark/run', { method: 'POST', body: '{}' });
-        showToast(`Benchmark encolado (Job #${res.job_id})`);
+        showToast(`Benchmark iniciado (Proceso #${res.job_id})`);
         refreshStatus();
       } catch (e) { showToast(e.message); }
+    }
+
+    function quickSearchCodigo(cod) {
+      document.getElementById('qCodigo').value = cod;
+      document.getElementById('qDni').value = '';
+      document.getElementById('qEstado').value = '';
+      document.getElementById('qConcepto').value = '';
+      searchDebts();
+    }
+
+    function quickSearchEstado(est) {
+      document.getElementById('qCodigo').value = '';
+      document.getElementById('qDni').value = '';
+      document.getElementById('qEstado').value = est;
+      searchDebts();
     }
 
     async function searchDebts() {
@@ -499,7 +629,7 @@
         params.set('include_historico', document.getElementById('qHist').checked ? 'true' : 'false');
         const res = await api('/api/deudas?' + params.toString());
 
-        document.getElementById('searchLatency').textContent = `Consulta en ${res.elapsed_ms} ms`;
+        document.getElementById('searchLatency').textContent = `Encontrado en ${res.elapsed_ms} ms`;
         const sbox = document.getElementById('studentBox');
         if (res.student) {
           sbox.style.display = 'block';
@@ -508,7 +638,7 @@
           sbox.style.display = 'none';
         }
 
-        const allRows = [...res.active_debts, ...res.historico_debts];
+        const allRows = [...res.active_debts, ...res.historico_debts].slice(0, 100);
         const tbody = document.getElementById('debtsBody');
         tbody.innerHTML = allRows.map(d => {
           const canCancel = d.origen === 'activo' && !d.deleted_flag && d.estado === 'pendiente';
@@ -516,8 +646,8 @@
             ? '<span class="badge b-warn">pendiente</span>'
             : '<span class="badge b-ok">cancelada</span>';
           const origBadge = d.origen === 'historico'
-            ? '<span class="badge b-info">historico</span>'
-            : (d.deleted_flag ? '<span class="badge b-err">borrado lógico</span>' : '<span class="badge b-ok">activo</span>');
+            ? '<span class="badge b-info">histórico</span>'
+            : (d.deleted_flag ? '<span class="badge b-err">por archivar</span>' : '<span class="badge b-ok">activo</span>');
           return `
             <tr>
               <td><code>${d.id}</code></td>
@@ -553,7 +683,7 @@
           body: JSON.stringify(body),
         });
         document.getElementById('cancelDialog').close();
-        showToast(`Deuda ${pendingCancelId} marcada como cancelada`);
+        showToast(`Deuda ${pendingCancelId} cancelada`);
         await refreshStatus();
         await searchDebts();
       } catch (e) { showToast(e.message); }
@@ -570,7 +700,7 @@
           observacion: document.getElementById('newObs').value,
         };
         const res = await api('/api/deudas', { method: 'POST', body: JSON.stringify(body) });
-        showToast(`Deuda ${res.deuda_id} registrada`);
+        showToast(`Deuda ${res.deuda_id} agregada`);
         document.getElementById('qCodigo').value = body.alumno_codigo;
         await refreshStatus();
         await searchDebts();
@@ -608,7 +738,6 @@
       let html = `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#475569"/>`;
       html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#475569"/>`;
 
-      // Ideal linear line
       const x1 = padL, y1 = H - padB - (1 / maxS) * ch;
       const x2 = padL + cw, y2 = H - padB - (maxP / maxS) * ch;
       html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#475569" stroke-dasharray="4 4"/>`;
@@ -634,7 +763,7 @@
       const r = res.report;
       const sc = r.search_comparison;
       document.getElementById('benchMeta').innerHTML =
-        `Dataset: <strong>${r.dataset.num_files}</strong> archivos, <strong>${r.dataset.total_records.toLocaleString()}</strong> registros (${r.dataset.total_mb} MB) · Repeticiones: ${r.repeats} · Búsqueda Índice: <strong>${sc.avg_index_search_ms} ms</strong> vs Barrido Secuencial: <strong>${sc.avg_sequential_scan_ms} ms</strong> (Speedup búsqueda: <strong>${sc.search_speedup}x</strong>)`;
+        `Dataset: <strong>${r.dataset.num_files}</strong> archivos, <strong>${r.dataset.total_records.toLocaleString()}</strong> registros (${r.dataset.total_mb} MB) · Repeticiones: ${r.repeats} · Búsqueda Índice: <strong>${sc.avg_index_search_ms} ms</strong> vs Barrido Secuencial: <strong>${sc.avg_sequential_scan_ms} ms</strong> (Speedup: <strong>${sc.search_speedup}x</strong>)`;
 
       document.getElementById('benchBody').innerHTML = r.results.map(row => `
         <tr>
@@ -658,6 +787,7 @@
       await Promise.all([refreshStatus(), refreshBenchmark()]);
     }
 
+    initDates();
     refreshAll();
     setInterval(refreshStatus, 4000);
   </script>
